@@ -3,29 +3,65 @@
 		<meta charset="utf-8"/>
 		<meta content="width=device-width, initial-scale=1" name="viewport"/>
 		<title>
-			Articles
+			Articles | JagaKin
 		</title>
-		<link href="/static/style.css" rel="stylesheet"/>
+		<meta content="JagaKin helps families and friends coordinate care tasks, track daily routines, and delegate responsibilities—easing the mental load of caregiving." name="description"/>
+		<meta content="JagaKin | Collaborative Caregiving Coordination" name="og:title"/>
+		<meta content="JagaKin helps families and friends coordinate care tasks, track daily routines, and delegate responsibilities." name="og:description"/>
+		<meta content="/static/assets/screen-1.png" name="og:image"/>
+		<meta content="website" name="og:type"/>
+		<meta content="https://valenticaongke.github.io/learning-web" name="og:url"/>
+		<meta content="summary_large_image" name="twitter:card"/>
+		<meta content="JagaKin | Collaborative Caregiving Coordination" name="twitter:title"/>
+		<meta content="JagaKin helps families and friends coordinate care tasks, track daily routines, and delegate responsibilities." name="twitter:description"/>
+		<meta content="/static/assets/screen-1.png" name="twitter:image"/>
+		<link href="/static/style-4c88c18f.css" rel="stylesheet"/>
 	</head>
 	<body>
-		<header>
-			<nav>
-				<a class="site-title" href="/">My Site</a>
+		<header class="site-header">
+			<nav class="site-nav">
+				<a class="site-title" href="/"><img class="w-8 h-8 rounded-lg shadow-sm border border-line" src="/static/assets/jagakin-icon.png"/>
+					<span>JagaKin</span></a>
 				<div class="nav-links">
-					<a href="/articles/">Articles</a>
+					<a href="/#features">Features</a>
+					<a href="/#screenshots">App Tour</a>
+					<a href="/#faq">FAQ</a>
+					<a class="hidden sm:inline-flex items-center justify-center rounded-full bg-accent/10 px-4 py-2 text-xs font-bold text-accent hover:bg-accent/20 no-underline transition-all" href="https://testflight.apple.com/join/JyGZJ7nX">Download Beta</a>
 				</div>
 			</nav>
 		</header>
 		<main>
-			<h1>
-				Articles
-			</h1>
+			<div class="container-custom py-12 md:py-20">
+				<div class="page max-w-3xl mx-auto">
+					<h1>
+						Articles
+					</h1>
+				</div>
+			</div>
 		</main>
 		<footer>
-			<p>
-				Built with 
-				<a href="https://github.com/loopwerk/Saga">Saga</a>
-			</p>
+			<div class="footer-content">
+				<div class="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
+					<a class="flex items-center gap-2 text-lg font-bold text-surface no-underline hover:text-secondary hover:no-underline transition-colors" href="/"><img class="w-6 h-6 rounded-md shadow-md" src="/static/assets/jagakin-icon.png"/>
+						<span>JagaKin</span></a>
+					<span class="hidden md:inline text-surface/20">|</span>
+					<p class="text-sm text-surface/60 m-0">
+						Built for caregivers. In this together.
+					</p>
+				</div>
+				<div class="footer-nav">
+					<a href="/privacy-policy">Privacy Policy</a>
+					<span class="text-surface/20">|</span>
+					<a href="mailto:valentica.ongke@gmail.com">Support &amp; Contact</a>
+				</div>
+			</div>
+			<div class="container-custom mt-8 pt-8 border-t border-surface/10 text-center text-xs text-surface/40">
+				<p class="m-0">
+					Built with 
+					<a class="text-surface/50 hover:text-surface underline" href="https://github.com/loopwerk/Saga">Saga</a>
+					. Landing page crafted for JagaKin public beta.
+				</p>
+			</div>
 		</footer>
 	</body>
 </html>

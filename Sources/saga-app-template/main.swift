@@ -5,9 +5,9 @@ import SagaSwimRenderer
 import SwiftTailwind
 
 enum SiteMetadata {
-  static let url = URL(string: "http://www.example.com")!
-  static let name = "Example App Landing Page"
-  static let author = "Brent Deverman"
+  static let url = URL(string: "https://valenticaongke.github.io/learning-web")!
+  static let name = "JagaKin"
+  static let author = "JagaKin Team"
 }
 
 struct ArticleMetadata: Metadata {
@@ -40,7 +40,7 @@ func compileTailwind() async throws {
   _ = try FileManager.default.replaceItemAt(outputURL, withItemAt: temporaryURL)
 }
 
-try await Saga(input: "content", output: "docs")
+try await Saga(input: "content", output: "deploy")
   .beforeRead { _ in
     try await compileTailwind()
   }

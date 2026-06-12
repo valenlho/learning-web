@@ -1,10 +1,12 @@
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --color-ink: #172033;
   --color-muted: #5d697d;
   --color-surface: #ffffff;
-  --color-panel: #f7f9fc;
-  --color-line: #dbe3ef;
-  --color-accent: #0f766e;
-  --color-accent-dark: #115e59;
+  --color-panel: #fdfbf9;
+  --color-line: #e2e8f0;
+  --color-accent: #2051B9;
+  --color-accent-dark: #163e91;
+  --color-secondary: #FFB997;
+  --color-secondary-dark: #e09f7e;
 }
