@@ -4,7 +4,25 @@ import Saga
 import SagaPathKit
 import SagaSwimRenderer
 
-func baseHtml(title pageTitle: String, @NodeBuilder children: () -> NodeConvertible) -> Node {
+// Dynamic relative path helpers to support hosting on subpaths (like GitHub Pages) and local dev
+func relativeRootPrefix(for url: String) -> String {
+  let cleaned = url.hasPrefix("/") ? String(url.dropFirst()) : url
+  let components = cleaned.split(separator: "/").filter { !$0.isEmpty }
+  if components.isEmpty {
+    return "./"
+  }
+  return String(repeating: "../", count: components.count)
+}
+
+func relativeUrl(for path: String, prefix: String) -> String {
+  if path.hasPrefix("http://") || path.hasPrefix("https://") || path.hasPrefix("mailto:") || path.hasPrefix("#") {
+    return path
+  }
+  let cleanPath = path.hasPrefix("/") ? String(path.dropFirst()) : path
+  return prefix + cleanPath
+}
+
+func baseHtml(title pageTitle: String, relativePrefix: String, @NodeBuilder children: () -> NodeConvertible) -> Node {
   html(lang: "en-US") {
     head {
       meta(charset: "utf-8")
@@ -13,27 +31,34 @@ func baseHtml(title pageTitle: String, @NodeBuilder children: () -> NodeConverti
       meta(content: "JagaKin helps families and friends coordinate care tasks, track daily routines, and delegate responsibilities—easing the mental load of caregiving.", name: "description")
       meta(content: "JagaKin | Collaborative Caregiving Coordination", name: "og:title")
       meta(content: "JagaKin helps families and friends coordinate care tasks, track daily routines, and delegate responsibilities.", name: "og:description")
-      meta(content: "/static/assets/screen-1.png", name: "og:image")
+      meta(content: relativeUrl(for: "/static/assets/screen-1.png", prefix: relativePrefix), name: "og:image")
       meta(content: "website", name: "og:type")
       meta(content: "https://valenticaongke.github.io/learning-web", name: "og:url")
       meta(content: "summary_large_image", name: "twitter:card")
       meta(content: "JagaKin | Collaborative Caregiving Coordination", name: "twitter:title")
       meta(content: "JagaKin helps families and friends coordinate care tasks, track daily routines, and delegate responsibilities.", name: "twitter:description")
-      meta(content: "/static/assets/screen-1.png", name: "twitter:image")
-      link(href: Saga.hashed("/static/style.css"), rel: "stylesheet")
+      meta(content: relativeUrl(for: "./static/assets/screen-1.png", prefix: relativePrefix), name: "twitter:image")
+      link(href: relativeUrl(for: Saga.hashed("./static/style.css"), prefix: relativePrefix), rel: "stylesheet")
     }
     body {
       header(class: "site-header") {
         nav(class: "site-nav") {
-          a(class: "site-title", href: "/") {
-            img(class: "w-8 h-8 rounded-lg shadow-sm border border-line", src: "/static/assets/jagakin-icon.png")
+          a(class: "site-title", href: relativeUrl(for: "/", prefix: relativePrefix)) {
+            img(
+              alt: "JagaKin Logo",
+              class: "w-8 h-8 rounded-lg shadow-sm border border-line",
+              src: relativeUrl(for: "./static/assets/jagakin-icon.png", prefix: relativePrefix)
+            )
             span { SiteMetadata.name }
           }
           div(class: "nav-links") {
-            a(href: "/#features") { "Features" }
-            a(href: "/#screenshots") { "App Tour" }
-            a(href: "/#faq") { "FAQ" }
-            a(class: "hidden sm:inline-flex items-center justify-center rounded-full bg-accent/10 px-4 py-2 text-xs font-bold text-accent hover:bg-accent/20 no-underline transition-all", href: "https://testflight.apple.com/join/JyGZJ7nX") { "Download Beta" }
+            a(href: relativeUrl(for: "/#features", prefix: relativePrefix)) { "Features" }
+            a(href: relativeUrl(for: "/#screenshots", prefix: relativePrefix)) { "App Tour" }
+            a(href: relativeUrl(for: "/#faq", prefix: relativePrefix)) { "FAQ" }
+            a(
+              class: "hidden sm:inline-flex items-center justify-center rounded-full bg-accent/10 px-4 py-2 text-xs font-bold text-accent hover:bg-accent/20 no-underline transition-all",
+              href: "https://testflight.apple.com/join/JyGZJ7nX"
+            ) { "Download Beta" }
           }
         }
       }
@@ -43,8 +68,15 @@ func baseHtml(title pageTitle: String, @NodeBuilder children: () -> NodeConverti
       footer {
         div(class: "footer-content") {
           div(class: "flex flex-col md:flex-row items-center gap-4 text-center md:text-left") {
-            a(class: "flex items-center gap-2 text-lg font-bold text-surface no-underline hover:text-secondary hover:no-underline transition-colors", href: "/") {
-              img(class: "w-6 h-6 rounded-md shadow-md", src: "/static/assets/jagakin-icon.png")
+            a(
+              class: "flex items-center gap-2 text-lg font-bold text-surface no-underline hover:text-secondary hover:no-underline transition-colors",
+              href: relativeUrl(for: "/", prefix: relativePrefix)
+            ) {
+              img(
+                alt: "JagaKin Icon",
+                class: "w-6 h-6 rounded-md shadow-md",
+                src: relativeUrl(for: "/static/assets/jagakin-icon.png", prefix: relativePrefix)
+              )
               span { SiteMetadata.name }
             }
             span(class: "hidden md:inline text-surface/20") { "|" }
@@ -53,7 +85,7 @@ func baseHtml(title pageTitle: String, @NodeBuilder children: () -> NodeConverti
             }
           }
           div(class: "footer-nav") {
-            a(href: "/privacy-policy") { "Privacy Policy" }
+            a(href: relativeUrl(for: "/privacy-policy/", prefix: relativePrefix)) { "Privacy Policy" }
             span(class: "text-surface/20") { "|" }
             a(href: "mailto:valentica.ongke@gmail.com") { "Support & Contact" }
           }
@@ -71,14 +103,15 @@ func baseHtml(title pageTitle: String, @NodeBuilder children: () -> NodeConverti
 }
 
 func renderArticle(context: ItemRenderingContext<ArticleMetadata>) -> Node {
-  baseHtml(title: context.item.title) {
+  let prefix = relativeRootPrefix(for: context.item.url)
+  return baseHtml(title: context.item.title, relativePrefix: prefix) {
     div(class: "container-custom py-12 md:py-20") {
       article(class: "page max-w-3xl mx-auto") {
         h1 { context.item.title }
         ul(class: "tags") {
           context.item.metadata.tags.map { tag in
             li {
-              a(href: "/articles/tag/\(tag.slugified)/") { tag }
+              a(href: relativeUrl(for: "/articles/tag/\(tag.slugified)/", prefix: prefix)) { tag }
             }
           }
         }
@@ -89,14 +122,15 @@ func renderArticle(context: ItemRenderingContext<ArticleMetadata>) -> Node {
 }
 
 func renderArticles(context: ItemsRenderingContext<ArticleMetadata>) -> Node {
-  baseHtml(title: "Articles") {
+  let prefix = "../" // list is always at articles/index.html
+  return baseHtml(title: "Articles", relativePrefix: prefix) {
     div(class: "container-custom py-12 md:py-20") {
       div(class: "page max-w-3xl mx-auto") {
         h1 { "Articles" }
         context.items.map { article in
           div(class: "article-card") {
             h2 {
-              a(href: article.url) { article.title }
+              a(href: relativeUrl(for: article.url, prefix: prefix)) { article.title }
             }
             if let summary = article.metadata.summary {
               p { summary }
@@ -109,14 +143,15 @@ func renderArticles(context: ItemsRenderingContext<ArticleMetadata>) -> Node {
 }
 
 func renderTag<T>(context: PartitionedRenderingContext<T, ArticleMetadata>) -> Node {
-  baseHtml(title: "Articles tagged \(context.key)") {
+  let prefix = "../../../" // tags are always at articles/tag/[tag]/index.html
+  return baseHtml(title: "Articles tagged \(context.key)", relativePrefix: prefix) {
     div(class: "container-custom py-12 md:py-20") {
       div(class: "page max-w-3xl mx-auto") {
         h1 { "Articles tagged \(context.key)" }
         context.items.map { article in
           div(class: "article-card") {
             h2 {
-              a(href: article.url) { article.title }
+              a(href: relativeUrl(for: article.url, prefix: prefix)) { article.title }
             }
           }
         }
@@ -126,10 +161,11 @@ func renderTag<T>(context: PartitionedRenderingContext<T, ArticleMetadata>) -> N
 }
 
 func renderPage(context: ItemRenderingContext<EmptyMetadata>) -> Node {
+  let prefix = relativeRootPrefix(for: context.item.url)
   if context.item.relativeSource.string == "index.md" {
-    return renderHome(context: context)
+    return renderHome(context: context, relativePrefix: prefix)
   }
-  return baseHtml(title: context.item.title) {
+  return baseHtml(title: context.item.title, relativePrefix: prefix) {
     div(class: "container-custom py-12 md:py-20") {
       div(class: "page max-w-3xl mx-auto") {
         h1 { context.item.title }
@@ -139,8 +175,8 @@ func renderPage(context: ItemRenderingContext<EmptyMetadata>) -> Node {
   }
 }
 
-func renderHome(context: ItemRenderingContext<EmptyMetadata>) -> Node {
-  baseHtml(title: "Caregiving is a shared journey") {
+func renderHome(context: ItemRenderingContext<EmptyMetadata>, relativePrefix: String) -> Node {
+  baseHtml(title: "Caregiving is a shared journey", relativePrefix: relativePrefix) {
     // 1. Hero Section
     div(class: "hero-section") {
       div(class: "hero-grid") {
@@ -158,10 +194,18 @@ func renderHome(context: ItemRenderingContext<EmptyMetadata>) -> Node {
           }
           div(class: "hero-actions") {
             a(class: "btn-primary", href: "https://testflight.apple.com/join/JyGZJ7nX", target: "_blank") {
-              img(class: "w-5 h-5 mr-2 -ml-1", src: "/static/assets/jagakin-icon.png")
+              img(
+                alt: "JagaKin Icon",
+                class: "w-5 h-5 mr-2 -ml-1",
+                src: relativeUrl(for: "/static/assets/jagakin-icon.png", prefix: relativePrefix)
+              )
               span { "Download on TestFlight" }
             }
-            a(class: "btn-secondary", href: "/static/assets/jagakin-poster.pdf", target: "_blank") {
+            a(
+              class: "btn-secondary",
+              href: relativeUrl(for: "/static/assets/jagakin-poster.pdf", prefix: relativePrefix),
+              target: "_blank"
+            ) {
               span { "View Companion PDF" }
             }
           }
@@ -172,13 +216,13 @@ func renderHome(context: ItemRenderingContext<EmptyMetadata>) -> Node {
             img(
               alt: "JagaKin Dashboard Screenshot",
               class: "w-56 md:w-64 rounded-[2.2rem] shadow-2xl border-4 border-ink/5 relative z-10 transition-transform duration-500 hover:scale-[1.02]",
-              src: "/static/assets/screen-1.png"
+              src: relativeUrl(for: "/static/assets/screen-1.png", prefix: relativePrefix)
             )
             // Task List screenshot (secondary overlap)
             img(
               alt: "JagaKin Care Coordination Screenshot",
               class: "w-48 md:w-56 rounded-[2rem] shadow-2xl border-4 border-ink/5 absolute -right-12 -bottom-6 opacity-95 transition-transform duration-500 hover:scale-[1.02] hover:z-20",
-              src: "/static/assets/screen-2.png"
+              src: relativeUrl(for: "/static/assets/screen-2.png", prefix: relativePrefix)
             )
           }
         }
@@ -247,12 +291,12 @@ func renderHome(context: ItemRenderingContext<EmptyMetadata>) -> Node {
           img(
             alt: "JagaKin Dashboard Screen",
             class: "showcase-screen -rotate-2 hover:rotate-0 transition-transform duration-500",
-            src: "/static/assets/screen-1.png"
+            src: relativeUrl(for: "/static/assets/screen-1.png", prefix: relativePrefix)
           )
           img(
             alt: "JagaKin Task Delegate Screen",
             class: "showcase-screen rotate-2 hover:rotate-0 transition-transform duration-500",
-            src: "/static/assets/screen-2.png"
+            src: relativeUrl(for: "/static/assets/screen-2.png", prefix: relativePrefix)
           )
         }
         div(class: "showcase-content") {
@@ -330,7 +374,7 @@ func renderHome(context: ItemRenderingContext<EmptyMetadata>) -> Node {
         img(
           alt: "JagaKin App Icon",
           class: "w-20 h-20 rounded-2xl mx-auto mb-6 shadow-2xl border-2 border-white/20 hover:scale-[1.05] transition-transform duration-300",
-          src: "/static/assets/jagakin-icon.png"
+          src: relativeUrl(for: "/static/assets/jagakin-icon.png", prefix: relativePrefix)
         )
         h2(class: "text-3xl font-extrabold md:text-4xl mb-4 text-white tracking-tight") {
           "Ready to lift the caregiving load?"

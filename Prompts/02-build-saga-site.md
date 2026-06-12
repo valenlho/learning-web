@@ -14,7 +14,39 @@ Before editing:
 
 Use this site brief:
 
-[PASTE THE SITE BRIEF FROM PROMPT 01 HERE]
+- App name: JagaKin
+- Target audience: Everyone. This caregiving app will involve a lot of people, especially the caregiver's family and friends. It supports caregivers of all ages.
+- Problem the app solves: Free up the caregiver's time and reduce cognitive mental load by listing out all required tasks and delegating them.
+- Top 3 benefits:
+  1. Reduced mental load and cognitive fatigue (write down tasks once and delegate).
+  2. Clarity of the day's tasks, schedules, and what needs to be done.
+  3. Everyone is informed, aligned, and up-to-date on what needs to be done and what has happened.
+- Primary call to action:
+  - Label: Download on TestFlight
+  - URL: https://testflight.apple.com/join/JyGZJ7nX
+- Secondary call to action:
+  - Label: View Companion PDF
+  - URL: /static/assets/jagakin-poster.pdf
+- Asset folder path in this repo:
+  - content/static/assets/
+- App icon filename: jagakin-icon.png (reorganized from "JagaKin Icon.png")
+- Screenshot filenames: screen-1.png (reorganized from "Screen 1.png") and screen-2.png (reorganized from "Screen 2.png")
+- App Store or TestFlight link: https://testflight.apple.com/join/JyGZJ7nX
+- Privacy policy notes: Simple, friendly policy stating that JagaKin does not collect, store, or share personal data. All data is kept securely on the device and within private shared circles.
+- Support/contact link or email: valentica.ongke@gmail.com
+- Short FAQ:
+  - Question: Is this app for you?
+  - Answer: If you are a caregiver—caring for an aging parent, special needs child, or anyone else—then yes. JagaKin is built to support you.
+  - Question: Can my less tech-savvy family members use it?
+  - Answer: Yes. We designed JagaKin to be simple, focusing on clear text and intuitive buttons so anyone can help.
+  - Question: Is there a cost to use JagaKin?
+  - Answer: JagaKin is currently in public beta testing on TestFlight and is free to use.
+- Desired visual direction:
+  - Clean and professional, but welcoming. Emphasize on guiding. The app personality is like the big sister who is there for you or the senior nurse who will not judge or reprimand you, but is in this together with you to solve problems and take care of your loved ones.
+- App Color Palette:
+  - Main color: #2051B9 (Deep Trust Blue)
+  - Contrast color: #FFB997 (Warm Peach/Coral)
+
 
 Implementation requirements:
 - Build a polished single-page app website.
